@@ -20,7 +20,7 @@ export const gym = {
   address: "Level 02, Hazi Nur Nobi Complex, Progati Sarani",
   area: "Middle Badda, Dhaka 1212",
   landmark: "Opposite Lutfun Tower, in Hakim Shopping Complex",
-  hours: { open: "7:00 AM" },
+  hours: { open: "7:00 AM", close: "11:00 PM", days: "Saturday to Thursday", closed: "Friday" },
   /* From the gym's own poster. */
   ladies: { from: "12:30 PM", to: "4:30 PM", days: "Saturday to Thursday", closed: "Friday" },
 };

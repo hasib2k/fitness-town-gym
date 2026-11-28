@@ -324,7 +324,7 @@ export function Floor() {
             ))}
           </ul>
           <div className="grid gap-3 sm:grid-cols-2">
-            {[["Clean lockers", "and showers"], ["Flexible", "timings, from 7 AM"]].map(([n, l], i) => (
+            {[["Clean lockers", "and showers"], ["7 AM – 11 PM", `${gym.hours.days} · ${gym.hours.closed} closed`]].map(([n, l], i) => (
               <div key={n} className={`flex flex-col gap-2 rounded-[24px] p-6 ${i ? "bg-[var(--paper-2)]" : "bg-[var(--accent)]"}`}>
                 <span className="display text-[clamp(22px,1.9vw,30px)] leading-none">{n}</span>
                 <span className="text-[13px] font-semibold opacity-70">{l}</span>
@@ -689,7 +689,7 @@ export function Champions() {
 export function Faq() {
   const items = [
     { q: "How much is a membership?", a: `On the current offer: 1 month ${taka(1750)}, 2 months ${taka(2500)}, 3 months ${taka(3250)}, 6 months ${taka(5000)} and yearly ${taka(8000)}. Admission is free and there are no hidden charges. Call ${gym.phone2} to confirm the offer is still running.` },
-    { q: "What are your opening hours?", a: `Doors open at ${gym.hours.open}, and the gym advertises flexible timings. Ladies hours are ${gym.ladies.from} to ${gym.ladies.to}, ${gym.ladies.days}. Call ${gym.phone} for today's closing time.` },
+    { q: "What are your opening hours?", a: `Fitness Town is open from ${gym.hours.open} to ${gym.hours.close}, ${gym.hours.days}, and closed on ${gym.hours.closed}. Ladies hours are ${gym.ladies.from} to ${gym.ladies.to}. Hours can change on public holidays, so call ${gym.phone} if you are unsure.` },
     { q: "Can women train here?", a: `Yes. Fitness Town has dedicated ladies hours from ${gym.ladies.from} to ${gym.ladies.to}, ${gym.ladies.days}. Ladies hours are closed on ${gym.ladies.closed}. Message the front desk to ask about ladies membership.` },
     { q: "Where exactly is the gym?", a: `${gym.address}, ${gym.area}. ${gym.landmark}. Tap Directions in the Find us section to open Google Maps.` },
     { q: "I have never trained before. Is that okay?", a: "Yes. Certified trainers are on the floor to show you the equipment, teach safe technique and build a plan that starts where you are." },
@@ -767,7 +767,7 @@ export function Footer() {
               </a>
             ))}
           </div>
-          <p className="text-[13px] text-[var(--muted)]">Doors open at {gym.hours.open} · Admission free</p>
+          <p className="text-[13px] text-[var(--muted)]">Open {gym.hours.open} – {gym.hours.close}, Sat–Thu · {gym.hours.closed} closed · Admission free</p>
         </div>
       </div>
       <div className="mt-8 flex flex-col justify-between gap-2 text-[12px] text-[var(--faint)] md:flex-row">
