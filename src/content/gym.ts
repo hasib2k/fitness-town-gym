@@ -14,7 +14,7 @@ export const gym = {
   whatsappNumber: "8801711262253",
   whatsappHref: "https://wa.me/8801711262253",
   email: "fitnesstowngymbd@gmail.com",
-  facebook: "https://www.facebook.com/search/top?q=Fitness%20Town%20Gym%20Badda",
+  facebook: "https://www.facebook.com/share/1AEYimd5P3/",
   maps: "https://www.google.com/maps/search/?api=1&query=Fitness+Town+Gym+Hazi+Nur+Nobi+Complex+Middle+Badda",
   mapEmbed: "https://www.google.com/maps?q=Fitness+Town+Gym,+Hazi+Nur+Nobi+Complex,+Middle+Badda,+Dhaka+1212&output=embed",
   address: "Level 02, Hazi Nur Nobi Complex, Progati Sarani",
