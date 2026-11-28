@@ -44,7 +44,7 @@ export function Cards() {
   );
 }
 
-export const Marquee1 = () => <MarqueeBand words={["Built for champions", "Admission free", "Lift heavy", "Since 2020"]} />;
+export const Marquee1 = () => <MarqueeBand words={["Built for champions", "Admission free", "Ladies welcome", "Since 2020"]} />;
 export const Marquee2 = () => <MarqueeBand reverse words={["Middle Badda", "Hazi Nur Nobi Complex", "Progati Sarani", "Rated 4.6"]} />;
 
 /* ---------- 2. about ---------- */
@@ -127,6 +127,101 @@ export function Programs() {
             </div>
           </details>
         ))}
+      </div>
+    </Panel>
+  );
+}
+
+/* ---------- 3b. ladies hours: a clock that draws the women-only window ---------- */
+const DAYS = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
+
+function LadiesClock() {
+  // 12:30 is 15 degrees past twelve on a 12-hour dial, 4:30 is 135 degrees
+  const R = 120;
+  const pt = (deg: number, r = R) => {
+    const a = ((deg - 90) * Math.PI) / 180;
+    return [150 + Math.cos(a) * r, 150 + Math.sin(a) * r];
+  };
+  const [x1, y1] = pt(15);
+  const [x2, y2] = pt(135);
+  const arc = `M ${x1} ${y1} A ${R} ${R} 0 0 1 ${x2} ${y2}`;
+  return (
+    <svg viewBox="0 0 300 300" className="w-full max-w-[420px]" aria-hidden="true">
+      <circle cx="150" cy="150" r="146" fill="#111" stroke="rgba(255,255,255,.08)" />
+      {Array.from({ length: 60 }, (_, i) => {
+        const big = i % 5 === 0;
+        const [ax, ay] = pt(i * 6, 136);
+        const [bx, by] = pt(i * 6, big ? 124 : 130);
+        return <line key={i} x1={ax} y1={ay} x2={bx} y2={by} stroke={big ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.18)"} strokeWidth={big ? 2.5 : 1} strokeLinecap="round" />;
+      })}
+      <circle cx="150" cy="150" r={R} fill="none" stroke="rgba(255,255,255,.06)" strokeWidth="18" />
+      <motion.path d={arc} fill="none" stroke="#ff6b1a" strokeWidth="18" strokeLinecap="round"
+        initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 1.6, ease: E, delay: 0.2 }} />
+      {/* hands: each group holds an invisible circle centred on the pivot, so it rotates about the dial centre */}
+      <g transform="translate(150 150)">
+        <motion.g initial={{ rotate: 15 }} whileInView={{ rotate: [15, 135, 15] }} viewport={{ amount: 0.5 }}
+          transition={{ duration: 6, ease: "easeInOut", repeat: Infinity, repeatDelay: 0.6 }}>
+          <circle r="104" fill="transparent" />
+          <line x1="0" y1="0" x2="0" y2="-72" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+        </motion.g>
+        <motion.g animate={{ rotate: 360 }} transition={{ duration: 6.6, ease: "linear", repeat: Infinity }}>
+          <circle r="104" fill="transparent" />
+          <line x1="0" y1="0" x2="0" y2="-102" stroke="#ff6b1a" strokeWidth="3" strokeLinecap="round" />
+        </motion.g>
+      </g>
+      <circle cx="150" cy="150" r="9" fill="#ff6b1a" />
+      <circle cx="150" cy="150" r="3.5" fill="#111" />
+    </svg>
+  );
+}
+
+export function Ladies() {
+  const l = gym.ladies;
+  return (
+    <Panel tone="dark" id="ladies" className="px-5 pt-20 pb-24 md:px-10 md:pt-24 md:pb-28" label="Ladies hours">
+      <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className="flex flex-col gap-8">
+          <Label icon="heart">Ladies gym</Label>
+          <h2 className="display text-[clamp(52px,9vw,150px)]">
+            <span className="block text-white"><SplitWords text="Ladies" /></span>
+            <span className="block text-[var(--accent)]"><SplitWords text="Welcome" delay={0.1} /></span>
+          </h2>
+          <p className="max-w-[34em] text-[17px] leading-[1.75] text-[var(--muted)]">
+            Fitness Town has dedicated ladies hours six days a week. Train with the same modern equipment, clean lockers and showers, at a time set aside for women.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[[`${l.from}`, "Starts"], [`${l.to}`, "Ends"], [l.closed, "Closed"]].map(([n, t], i) => (
+              <Rise key={t} delay={i * 0.06} className={`rounded-[22px] p-5 ${i === 2 ? "bg-white/[.04] ring-1 ring-white/10" : "bg-[var(--card)]"}`}>
+                <p className="text-[12px] font-semibold tracking-[0.06em] text-[var(--muted)] uppercase">{t}</p>
+                <p className={`display mt-2 text-[clamp(24px,2.2vw,34px)] ${i === 2 ? "text-white/70" : "text-[var(--accent)]"}`}>{n}</p>
+              </Rise>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <a href={wa(`Hi Fitness Town Gym! I'd like to know about ladies hours and membership.`)} target="_blank" rel="noopener" className="pill pill-accent"><Icon name="whatsapp" size={16} /> Ask about ladies hours</a>
+            <a href={gym.phoneHref} className="pill bg-[var(--card)] hover:bg-[var(--card-2)]"><Icon name="phone" size={16} /> Call</a>
+          </div>
+        </div>
+        <Rise className="flex flex-col items-center gap-6 rounded-[32px] bg-[#0b0b0b] p-6 ring-1 ring-white/10 md:p-10">
+          <div className="relative w-full max-w-[420px]">
+            <LadiesClock />
+            <div className="pointer-events-none absolute inset-x-0 bottom-[16%] text-center">
+              <p className="text-[11px] font-bold tracking-[0.14em] text-white/50 uppercase">Ladies hours</p>
+            </div>
+          </div>
+          <div className="grid w-full grid-cols-7 gap-1.5">
+            {DAYS.map((d, i) => {
+              const off = d === "Fri";
+              return (
+                <motion.span key={d} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 + i * 0.06, duration: 0.5, ease: E }}
+                  className={`grid h-14 place-items-center rounded-[14px] text-[12px] font-bold ${off ? "bg-white/[.04] text-white/35 line-through" : "bg-[var(--accent)] text-black"}`}>
+                  {d}
+                </motion.span>
+              );
+            })}
+          </div>
+          <p className="text-center text-[14px] text-[var(--muted)]">{l.days} · {l.from} – {l.to}</p>
+        </Rise>
       </div>
     </Panel>
   );
@@ -314,7 +409,7 @@ export function Bait() {
 }
 
 /* ---------- 7. statement + join form ---------- */
-const GOALS = ["Build muscle", "Lose weight", "Get stronger", "Powerlifting", "Cardio & cycling", "Aerobics"];
+const GOALS = ["Build muscle", "Lose weight", "Get stronger", "Powerlifting", "Cardio & cycling", "Aerobics", "Ladies hours"];
 
 function JoinForm() {
   const [step, setStep] = useState(0);
@@ -594,7 +689,8 @@ export function Champions() {
 export function Faq() {
   const items = [
     { q: "How much is a membership?", a: `On the current offer: 1 month ${taka(1750)}, 2 months ${taka(2500)}, 3 months ${taka(3250)}, 6 months ${taka(5000)} and yearly ${taka(8000)}. Admission is free and there are no hidden charges. Call ${gym.phone2} to confirm the offer is still running.` },
-    { q: "What are your opening hours?", a: `Doors open at ${gym.hours.open}, and the gym advertises flexible timings. Call ${gym.phone} for today's closing time.` },
+    { q: "What are your opening hours?", a: `Doors open at ${gym.hours.open}, and the gym advertises flexible timings. Ladies hours are ${gym.ladies.from} to ${gym.ladies.to}, ${gym.ladies.days}. Call ${gym.phone} for today's closing time.` },
+    { q: "Can women train here?", a: `Yes. Fitness Town has dedicated ladies hours from ${gym.ladies.from} to ${gym.ladies.to}, ${gym.ladies.days}. Ladies hours are closed on ${gym.ladies.closed}. Message the front desk to ask about ladies membership.` },
     { q: "Where exactly is the gym?", a: `${gym.address}, ${gym.area}. ${gym.landmark}. Tap Directions in the Find us section to open Google Maps.` },
     { q: "I have never trained before. Is that okay?", a: "Yes. Certified trainers are on the floor to show you the equipment, teach safe technique and build a plan that starts where you are." },
     { q: "Can I train for competitions?", a: "Fitness Town lifters have won at the Bench Press Championship. Ask the team about strength and powerlifting training." },

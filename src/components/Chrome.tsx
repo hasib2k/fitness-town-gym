@@ -7,8 +7,8 @@ import { Icon } from "./icons";
 import { E, LogoMark, useReduced } from "./parts";
 
 export const NAV = [
-  { href: "#about", label: "About" },
   { href: "#programs", label: "Programs" },
+  { href: "#ladies", label: "Ladies" },
   { href: "#plans", label: "Plans" },
   { href: "#champions", label: "Champions" },
   { href: "#visit", label: "Visit" },

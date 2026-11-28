@@ -1,7 +1,7 @@
 import { Loader, Nav, SmoothScroll } from "./Chrome";
 import { GalleryProvider } from "./Gallery";
 import { Hero } from "./Hero";
-import { About, Bait, Cards, Champions, Columns, Faq, Floor, Footer, Marquee1, Marquee2, Plans, Programs, Statement } from "./Sections";
+import { About, Bait, Cards, Champions, Columns, Faq, Floor, Footer, Ladies, Marquee1, Marquee2, Plans, Programs, Statement } from "./Sections";
 
 /* The whole one-page site. Stacked panels slide over each other as you scroll. */
 export function Site() {
@@ -20,6 +20,7 @@ export function Site() {
           <Marquee1 />
           <About />
           <Programs />
+          <Ladies />
           <Plans />
           <Marquee2 />
           <Floor />
