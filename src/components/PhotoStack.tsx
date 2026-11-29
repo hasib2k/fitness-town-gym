@@ -153,15 +153,15 @@ export function IntroCard() {
       </div>
 
       {/* rating and the facts people ask first */}
-      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5">
+      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 @max-[240px]:gap-2 @max-[240px]:p-3">
         <div>
           <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, duration: 0.6, ease: E }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-2 text-[13px] font-extrabold text-black">
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-2 text-[13px] font-extrabold whitespace-nowrap @max-[240px]:px-2.5 @max-[240px]:py-1 @max-[240px]:text-[10px] text-black">
             <Icon name="star" size={13} /> {gym.rating} · {gym.reviews.toLocaleString("en-US")} reviews
           </motion.span>
-          <p className="mt-2 text-[12px] font-semibold tracking-[0.1em] text-white/75 uppercase">Middle Badda · Home of champions</p>
+          <p className="mt-2 text-[12px] font-semibold tracking-[0.1em] @max-[240px]:mt-1 @max-[240px]:text-[9px] text-white/75 uppercase">Middle Badda · Home of champions</p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 @max-[240px]:hidden">
           {[`From ${taka(plans[0].offer)} / month`, "Admission free", "Ladies 12:30–4:30 PM"].map((t, i) => (
             <motion.span key={t} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4 + i * 0.1, duration: 0.5, ease: E }}
               className="rounded-full bg-white/[.08] px-3 py-1.5 text-[12px] font-bold text-white ring-1 ring-white/15">{t}</motion.span>
