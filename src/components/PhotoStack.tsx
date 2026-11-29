@@ -5,9 +5,14 @@ import { gym, plans, taka } from "@/content/gym";
 import { Icon, type IconName } from "./icons";
 import { E, LogoMark, pad } from "./parts";
 
-/* First impression: the photo on the intro card and the one behind the headline. */
-export const INTRO_PHOTO = { src: "/gym/shua-machine.jpg", pos: "50% 55%" };
+/* First impression: the photo behind the headline (the intro card shows the logo only). */
 export const HERO_BG = "/gym/floor.jpg";
+
+/* The two photo cards that fan out from behind the intro card. */
+export const FAN = [
+  { src: "/gym/dumbbell-rack.jpg", pos: "45% 50%", chip: "Full urethane dumbbell racks", icon: "dumbbell" },
+  { src: "/gym/winner.jpg", pos: "35% 45%", chip: "Bench Press Championship 2022", icon: "star" },
+] as const;
 
 /* One card per hero chapter, all real photos from the gym. */
 export const STACK = [
@@ -127,33 +132,39 @@ function PhotoCard({ c, i, on }: { c: (typeof STACK)[number]; i: number; on: boo
   );
 }
 
-function IntroCard() {
+export function IntroCard() {
   return (
-    <div className="absolute inset-0 overflow-hidden bg-black">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={INTRO_PHOTO.src} alt="" style={{ objectPosition: INTRO_PHOTO.pos }} className="absolute inset-0 size-full object-cover [animation:kenburns_9s_ease-in-out_infinite_alternate]" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/45" />
-      {/* badge and rating */}
-      <div className="absolute inset-x-0 top-0 flex items-start justify-between p-4">
-        <motion.span initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 1.1, type: "spring", stiffness: 220, damping: 16 }}
-          className="grid size-14 place-items-center rounded-full bg-black/50 p-2 ring-1 ring-white/20 backdrop-blur-md">
-          <LogoMark className="size-full" />
-        </motion.span>
-        <motion.span initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, duration: 0.6, ease: E }}
-          className="flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-2 text-[13px] font-extrabold text-black">
-          <Icon name="star" size={13} /> {gym.rating} · {gym.reviews.toLocaleString("en-US")} reviews
-        </motion.span>
+    <div className="absolute inset-0 overflow-hidden bg-[#0b0b0b]">
+      {/* warm glow, a faint grid and two orange light streaks: the logo is the only picture */}
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(65%_45%_at_50%_38%,rgba(255,107,26,.32),transparent_70%)]" />
+      <div aria-hidden="true" className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(70%_60%_at_50%_40%,#000,transparent)]" />
+      <motion.i aria-hidden="true" initial={{ x: "-120%" }} animate={{ x: "120%" }} transition={{ duration: 3.2, repeat: Infinity, repeatDelay: 2.4, ease: "easeInOut" }}
+        className="absolute top-[18%] left-0 h-px w-full bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-70" />
+      <motion.i aria-hidden="true" initial={{ x: "120%" }} animate={{ x: "-120%" }} transition={{ duration: 3.6, repeat: Infinity, repeatDelay: 2, ease: "easeInOut", delay: 1 }}
+        className="absolute top-[62%] left-0 h-px w-full bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-50" />
+
+      {/* the full logo, big and centred, floating gently */}
+      <div className="absolute inset-x-0 top-[9%] flex justify-center">
+        <motion.div initial={{ opacity: 0, scale: 0.8, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 1, duration: 1, ease: E }} className="w-[80%] max-w-[340px]">
+          <motion.img src="/gym/logo-full.png" alt="Fitness Town Gym" width={802} height={572}
+            animate={{ y: [0, -6, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            className="h-auto w-full drop-shadow-[0_18px_40px_rgba(255,107,26,.35)]" />
+        </motion.div>
       </div>
-      {/* name and the facts people ask first */}
+
+      {/* rating and the facts people ask first */}
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5">
         <div>
-          <p className="display text-[clamp(22px,3vh,30px)] leading-none text-white">Fitness Town Gym</p>
-          <p className="mt-2 text-[12px] font-semibold tracking-[0.1em] text-white/70 uppercase">Middle Badda · Home of champions</p>
+          <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, duration: 0.6, ease: E }}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-2 text-[13px] font-extrabold text-black">
+            <Icon name="star" size={13} /> {gym.rating} · {gym.reviews.toLocaleString("en-US")} reviews
+          </motion.span>
+          <p className="mt-2 text-[12px] font-semibold tracking-[0.1em] text-white/75 uppercase">Middle Badda · Home of champions</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {[`From ${taka(plans[0].offer)} / month`, "Admission free", "Ladies 12:30–4:30 PM"].map((t, i) => (
             <motion.span key={t} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4 + i * 0.1, duration: 0.5, ease: E }}
-              className="rounded-full bg-white/12 px-3 py-1.5 text-[12px] font-bold text-white ring-1 ring-white/15 backdrop-blur-md">{t}</motion.span>
+              className="rounded-full bg-white/[.08] px-3 py-1.5 text-[12px] font-bold text-white ring-1 ring-white/15">{t}</motion.span>
           ))}
         </div>
       </div>
